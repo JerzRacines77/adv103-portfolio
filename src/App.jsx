@@ -13,7 +13,6 @@ const companies = [
       "/images/1.1matainc/930123102_1690945552499014_5826508924493978738_n.jpg",
     additionalImage:
       "/images/1.1matainc/928785899_1461345786185110_1474909882397505006_n.jpg",
-    certificate: "/images/1.1matainc/certificate.jpg",
     learnings: [
       "Observed how a professional workplace organizes its teams and daily responsibilities.",
       "Connected classroom concepts with the tools and processes used in the field.",
@@ -32,7 +31,6 @@ const companies = [
       "/images/1.2mariosoft/931246137_1155673797051643_4778638892282780959_n.jpg",
     additionalImage:
       "/images/1.2mariosoft/928731017_1501626321810904_356642653419971966_n.jpg",
-    certificate: "/images/1.2mariosoft/certificate.jpg",
     learnings: [
       "Saw how technology work can turn ideas and user needs into practical solutions.",
       "Learned why testing and careful problem-solving matter throughout a project.",
@@ -51,7 +49,6 @@ const companies = [
       "/images/3.1rivenit/931925620_1066834399758879_7664785368506012969_n.jpg",
     additionalImage:
       "/images/3.1rivenit/931063021_1138001245541203_6929904006605012155_n.jpg",
-    certificate: "/images/3.1rivenit/certificate.jpg",
     learnings: [
       "Gained a closer look at how IT services support an organization's needs.",
       "Noticed how reliable systems depend on planning, maintenance, and teamwork.",
@@ -70,7 +67,6 @@ const companies = [
       "/images/3.2pagasa/932588964_1442882544677627_4482490430710436493_n.jpg",
     additionalImage:
       "/images/3.2pagasa/932391739_2247780622433883_5472366235006791484_n.jpg",
-    certificate: "/images/3.2pagasa/certificate.jpg",
     learnings: [
       "Learned how weather information can help communities prepare and make decisions.",
       "Appreciated the role of observation, data, and forecasting in public service.",
@@ -80,17 +76,17 @@ const companies = [
   },
 ];
 
-function PortfolioImage({ src, alt, variant = "photo" }) {
+function PortfolioImage({ src, alt }) {
   const [unavailable, setUnavailable] = useState(false);
 
   return (
-    <div className={`image-frame image-frame--${variant}`}>
+    <div className="image-frame">
       {unavailable ? (
         <div className="image-fallback" role="img" aria-label={`${alt} unavailable`}>
           <span className="fallback-icon" aria-hidden="true">
             ◇
           </span>
-          <span>{variant === "certificate" ? "Add certificate image" : "Image unavailable"}</span>
+          <span>Image unavailable</span>
         </div>
       ) : (
         <img
@@ -135,22 +131,6 @@ function CompanySection({ entry, index }) {
                 alt={`${entry.company} tour photo`}
               />
             )}
-          </div>
-          <div className="certificate-card">
-            <div className="certificate-heading">
-              <span className="certificate-mark" aria-hidden="true">
-                ✳
-              </span>
-              <div>
-                <p className="eyebrow">Tour record</p>
-                <h3>Certificate</h3>
-              </div>
-            </div>
-            <PortfolioImage
-              src={entry.certificate}
-              alt={`${entry.company} educational tour certificate`}
-              variant="certificate"
-            />
           </div>
         </div>
 

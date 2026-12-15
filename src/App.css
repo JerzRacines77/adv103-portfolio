@@ -455,57 +455,6 @@ a:focus-visible {
   font-size: 1.5rem;
 }
 
-.certificate-card {
-  margin-top: 14px;
-  padding: 16px;
-  border: 1px solid var(--border);
-  border-radius: 15px;
-  background: var(--surface-soft);
-}
-
-.certificate-heading {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  margin-bottom: 12px;
-}
-
-.certificate-mark {
-  display: grid;
-  width: 35px;
-  height: 35px;
-  place-items: center;
-  border-radius: 10px;
-  background: var(--surface-raised);
-  color: var(--accent);
-}
-
-.certificate-heading .eyebrow {
-  font-size: 0.61rem;
-}
-
-.certificate-heading h3 {
-  margin: 1px 0 0;
-  font-size: 0.98rem;
-}
-
-.image-frame--certificate {
-  height: 150px;
-  border-color: #d7ddd4;
-  background: #f8f8f4;
-  box-shadow: none;
-}
-
-.image-frame--certificate img {
-  object-fit: contain;
-  padding: 8px;
-}
-
-.image-frame--certificate .image-fallback {
-  min-height: 0;
-  color: #536056;
-}
-
 .reflection-card {
   padding: clamp(20px, 3vw, 28px);
   border: 1px solid var(--border);
@@ -675,10 +624,6 @@ a:focus-visible {
     gap: 8px;
   }
 
-  .certificate-card {
-    padding: 13px;
-  }
-
   .reflection-card {
     padding: 20px;
   }
@@ -711,10 +656,6 @@ a:focus-visible {
 
   .visit-date {
     margin-left: 0;
-  }
-
-  .image-frame--certificate {
-    height: 130px;
   }
 
   .site-footer {
