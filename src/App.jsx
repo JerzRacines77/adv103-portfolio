@@ -8,7 +8,7 @@ const companies = [
     number: "1.1",
     company: "Matainc",
     side: "left",
-    date: "Add visit date",
+    date: "",
     image:
       "/images/1.1matainc/930123102_1690945552499014_5826508924493978738_n.jpg",
     additionalImage:
@@ -26,7 +26,7 @@ const companies = [
     number: "1.2",
     company: "Mariosoft",
     side: "right",
-    date: "Add visit date",
+    date: "",
     image:
       "/images/1.2mariosoft/931246137_1155673797051643_4778638892282780959_n.jpg",
     additionalImage:
@@ -44,7 +44,7 @@ const companies = [
     number: "3.1",
     company: "RivenIT",
     side: "left",
-    date: "Add visit date",
+    date: "",
     image:
       "/images/3.1rivenit/931925620_1066834399758879_7664785368506012969_n.jpg",
     additionalImage:
@@ -62,7 +62,7 @@ const companies = [
     number: "3.2",
     company: "PAGASA",
     side: "right",
-    date: "Add visit date",
+    date: "",
     image:
       "/images/3.2pagasa/932588964_1442882544677627_4482490430710436493_n.jpg",
     additionalImage:
@@ -79,26 +79,21 @@ const companies = [
 function PortfolioImage({ src, alt, caption, onOpen, certificate = false }) {
   const [unavailable, setUnavailable] = useState(false);
 
+  if (!src || unavailable) return null;
+
   return (
     <button
       className={`image-frame${certificate ? " image-frame--certificate" : ""}`}
       type="button"
       aria-label={`Open ${caption} image`}
       onClick={() => onOpen({ src, alt, caption })}
-      disabled={unavailable}
     >
-      {unavailable ? (
-        <span className="image-fallback" role="img" aria-label={`${alt} unavailable`}>
-          Image unavailable
-        </span>
-      ) : (
-        <img
-          src={src}
-          alt={alt}
-          loading="lazy"
-          onError={() => setUnavailable(true)}
-        />
-      )}
+      <img
+        src={src}
+        alt={alt}
+        loading="lazy"
+        onError={() => setUnavailable(true)}
+      />
     </button>
   );
 }
@@ -141,7 +136,7 @@ function CompanySection({ entry, onOpenImage }) {
             <p className="visit-label">Company visit</p>
             <h2 id={`${entry.id}-heading`}>{entry.title}</h2>
           </div>
-          <span className="visit-date">{entry.date}</span>
+          {entry.date && <span className="visit-date">{entry.date}</span>}
         </header>
 
         <div className="company-content">
