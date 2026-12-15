@@ -66,7 +66,7 @@ const companies = [
     image:
       "/images/3.2pagasa/932588964_1442882544677627_4482490430710436493_n.jpg",
     additionalImage:
-      "/images/3.2pagasa/932391739_2247780622433883_5472366235006012155_n.jpg",
+      "/images/3.2pagasa/932391739_2247780622433883_5472366235006791484_n.jpg",
     learnings: [
       "Learned how weather information can help communities prepare and make decisions.",
       "Appreciated the role of observation, data, and forecasting in public service.",
