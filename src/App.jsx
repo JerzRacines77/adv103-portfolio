@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import "./App.css";
 
 const companies = [
@@ -66,7 +66,7 @@ const companies = [
     image:
       "/images/3.2pagasa/932588964_1442882544677627_4482490430710436493_n.jpg",
     additionalImage:
-      "/images/3.2pagasa/932391739_2247780622433883_5472366235006791484_n.jpg",
+      "/images/3.2pagasa/932391739_2247780622433883_5472366235006012155_n.jpg",
     learnings: [
       "Learned how weather information can help communities prepare and make decisions.",
       "Appreciated the role of observation, data, and forecasting in public service.",
@@ -76,18 +76,21 @@ const companies = [
   },
 ];
 
-function PortfolioImage({ src, alt }) {
+function PortfolioImage({ src, alt, caption, onOpen, certificate = false }) {
   const [unavailable, setUnavailable] = useState(false);
 
   return (
-    <div className="image-frame">
+    <button
+      className={`image-frame${certificate ? " image-frame--certificate" : ""}`}
+      type="button"
+      aria-label={`Open ${caption} image`}
+      onClick={() => onOpen({ src, alt, caption })}
+      disabled={unavailable}
+    >
       {unavailable ? (
-        <div className="image-fallback" role="img" aria-label={`${alt} unavailable`}>
-          <span className="fallback-icon" aria-hidden="true">
-            ◇
-          </span>
-          <span>Image unavailable</span>
-        </div>
+        <span className="image-fallback" role="img" aria-label={`${alt} unavailable`}>
+          Image unavailable
+        </span>
       ) : (
         <img
           src={src}
@@ -96,61 +99,115 @@ function PortfolioImage({ src, alt }) {
           onError={() => setUnavailable(true)}
         />
       )}
+    </button>
+  );
+}
+
+function CompanySection({ entry, onOpenImage }) {
+  const images = [
+    {
+      src: entry.image,
+      alt: `${entry.company} educational tour visit`,
+      caption: `${entry.company} — Tour Photo`,
+    },
+    {
+      src: entry.additionalImage,
+      alt: `${entry.company} educational tour`,
+      caption: `${entry.company} — Additional Photo`,
+    },
+  ];
+
+  if (entry.certificate) {
+    images.push({
+      src: entry.certificate,
+      alt: `${entry.company} educational tour certificate`,
+      caption: `${entry.company} — Certificate`,
+      certificate: true,
+    });
+  }
+
+  return (
+    <div className="company-section-observer">
+      <article
+        className={`company-section company-section--${entry.side}`}
+        id={entry.id}
+        aria-labelledby={`${entry.id}-heading`}
+      >
+        <header className="company-heading">
+          <span className="section-number" aria-label={`Visit ${entry.number}`}>
+            {entry.number}
+          </span>
+          <div>
+            <p className="visit-label">Company visit</p>
+            <h2 id={`${entry.id}-heading`}>{entry.title}</h2>
+          </div>
+          <span className="visit-date">{entry.date}</span>
+        </header>
+
+        <div className="company-content">
+          <section className="company-visual" aria-labelledby={`${entry.id}-photos`}>
+            <h3 id={`${entry.id}-photos`}>Tour photos</h3>
+            <div className="photo-grid">
+              {images.map((image) => (
+                <PortfolioImage
+                  key={image.caption}
+                  {...image}
+                  onOpen={onOpenImage}
+                />
+              ))}
+            </div>
+          </section>
+
+          <section
+            className="reflection-card"
+            aria-labelledby={`${entry.id}-learnings`}
+          >
+            <h3 id={`${entry.id}-learnings`}>Learnings &amp; Reflections</h3>
+            <ul>
+              {entry.learnings.map((learning) => (
+                <li key={learning}>{learning}</li>
+              ))}
+            </ul>
+            {entry.journalExcerpt && (
+              <blockquote className="journal-excerpt">
+                <h4>From the journal</h4>
+                <p>{entry.journalExcerpt}</p>
+              </blockquote>
+            )}
+          </section>
+        </div>
+      </article>
     </div>
   );
 }
 
-function CompanySection({ entry, index }) {
+function ImageLightbox({ image, onClose, closeButtonRef }) {
+  if (!image) return null;
+
   return (
-    <article
-      className={`company-section company-section--${entry.side}`}
-      id={entry.id}
-      aria-labelledby={`${entry.id}-heading`}
+    <div
+      className="lightbox-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Full image view"
+      onClick={(event) => {
+        if (event.target === event.currentTarget) onClose();
+      }}
     >
-      <header className="company-heading">
-        <span className="section-number" aria-label={`Visit ${entry.number}`}>
-          {entry.number}
-        </span>
-        <div>
-          <p className="eyebrow">Company visit {String(index + 1).padStart(2, "0")}</p>
-          <h2 id={`${entry.id}-heading`}>{entry.company}</h2>
-        </div>
-        <span className="visit-date">{entry.date}</span>
-      </header>
-
-      <div className="company-content">
-        <div className="company-visual">
-          <div className="photo-grid">
-            <PortfolioImage
-              src={entry.image}
-              alt={`${entry.company} educational tour visit`}
-            />
-            {entry.additionalImage && (
-              <PortfolioImage
-                src={entry.additionalImage}
-                alt={`${entry.company} tour photo`}
-              />
-            )}
-          </div>
-        </div>
-
-        <section className="reflection-card" aria-labelledby={`${entry.id}-learnings`}>
-          <p className="eyebrow">Field notes · {entry.number}</p>
-          <h3 id={`${entry.id}-learnings`}>Learnings &amp; Reflections</h3>
-          <ul>
-            {entry.learnings.map((learning) => (
-              <li key={learning}>{learning}</li>
-            ))}
-          </ul>
-          {entry.journalExcerpt && (
-            <blockquote className="journal-excerpt">
-              <span className="eyebrow">From the journal</span>
-              <p>{entry.journalExcerpt}</p>
-            </blockquote>
-          )}
-        </section>
-      </div>
-    </article>
+      <button
+        className="lightbox-close"
+        type="button"
+        onClick={onClose}
+        aria-label="Close image view"
+        ref={closeButtonRef}
+      >
+        ×
+      </button>
+      <figure className="lightbox-content">
+        <img src={image.src} alt={image.alt} />
+        <figcaption>{image.caption}</figcaption>
+      </figure>
+    </div>
   );
 }
 
@@ -164,88 +221,102 @@ function getInitialTheme() {
 
 export default function App() {
   const [theme, setTheme] = useState(getInitialTheme);
-  const [activeSection, setActiveSection] = useState(companies[0].id);
+  const [lightboxImage, setLightboxImage] = useState(null);
+  const closeButtonRef = useRef(null);
+  const previouslyFocusedRef = useRef(null);
 
   useEffect(() => {
     window.localStorage.setItem("adv103-theme", theme);
   }, [theme]);
 
   useEffect(() => {
-    const sections = companies
-      .map(({ id }) => document.getElementById(id))
-      .filter(Boolean);
-
     const observer = new IntersectionObserver(
-      (entries) => {
-        const visibleSections = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visibleSections[0]) setActiveSection(visibleSections[0].target.id);
+      (entries, sectionObserver) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target
+            .querySelector(".company-section")
+            ?.classList.add("is-visible");
+          sectionObserver.unobserve(entry.target);
+        });
       },
-      { rootMargin: "-20% 0px -55% 0px", threshold: [0, 0.1, 0.4, 0.7] },
+      { threshold: 0.15 },
     );
 
-    sections.forEach((section) => observer.observe(section));
+    document
+      .querySelectorAll(".company-section-observer")
+      .forEach((section) => observer.observe(section));
+
     return () => observer.disconnect();
   }, []);
 
-  const activeEntry = companies.find(({ id }) => id === activeSection) ?? companies[0];
+  useEffect(() => {
+    if (!lightboxImage) return undefined;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    closeButtonRef.current?.focus();
+
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") setLightboxImage(null);
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+      previouslyFocusedRef.current?.focus();
+    };
+  }, [lightboxImage]);
+
+  const openImage = (image) => {
+    previouslyFocusedRef.current = document.activeElement;
+    setLightboxImage(image);
+  };
 
   return (
     <div className="portfolio" data-theme={theme}>
-      <header className="site-header">
+      <header className="site-header" id="top">
         <div className="topline">
           <a className="wordmark" href="#top" aria-label="ADV103 portfolio home">
-            ADV<span>103</span>
+            ADV103
           </a>
-          <span className="course-label">Educational tour · field journal</span>
+          <span className="course-label">Educational tour portfolio</span>
           <button
             className="theme-toggle"
             type="button"
             onClick={() => setTheme((current) => (current === "dark" ? "light" : "dark"))}
             aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
           >
-            <span className="theme-icon" aria-hidden="true">
-              {theme === "dark" ? "☼" : "◐"}
-            </span>
+            <span aria-hidden="true">{theme === "dark" ? "☀" : "☾"}</span>
             <span>{theme === "dark" ? "Light mode" : "Dark mode"}</span>
           </button>
         </div>
-        <div className="hero" id="top">
-          <p className="eyebrow hero-kicker">Learning beyond the classroom</p>
+        <div className="hero">
+          <p className="hero-kicker">Learning beyond the classroom</p>
           <h1>ADV103 EDUCATIONAL TOUR PORTFOLIO</h1>
           <p className="hero-subtitle">
             A record of places visited, ideas discovered, and lessons carried forward.
           </p>
-          <span className="hero-rule" aria-hidden="true" />
-          <div className="hero-meta" aria-label="Portfolio contents">
-            <span>Four company visits</span>
-            <span aria-hidden="true">·</span>
-            <span>One learning journey</span>
-          </div>
         </div>
       </header>
 
       <main className="page-content">
         <div className="journey-intro">
           <div>
-            <p className="eyebrow">The itinerary</p>
+            <p className="section-kicker">The itinerary</p>
             <h2>Explore the journey</h2>
           </div>
-          <p>
-            Four stops. New perspectives at every turn. Select a number to jump to
-            a visit.
-          </p>
+          <p>Four stops. New perspectives at every turn.</p>
         </div>
 
-        <nav className="section-nav" aria-label="Company visit sections">
+        <nav className="section-nav" aria-label="Company visits">
           {companies.map((entry) => (
             <a
               key={entry.id}
               href={`#${entry.id}`}
-              className={activeSection === entry.id ? "is-active" : ""}
-              aria-current={activeSection === entry.id ? "location" : undefined}
-              aria-label={`Jump to visit ${entry.number}, ${entry.company}`}
+              aria-label={`Jump to ${entry.title}`}
             >
               <span>{entry.number}</span>
               <span className="nav-company">{entry.company}</span>
@@ -253,14 +324,13 @@ export default function App() {
           ))}
         </nav>
 
-        <div className="active-status" aria-live="polite">
-          <span className="status-dot" aria-hidden="true" />
-          Currently exploring: <strong>{activeEntry.title}</strong>
-        </div>
-
         <div className="company-list">
-          {companies.map((entry, index) => (
-            <CompanySection key={entry.id} entry={entry} index={index} />
+          {companies.map((entry) => (
+            <CompanySection
+              key={entry.id}
+              entry={entry}
+              onOpenImage={openImage}
+            />
           ))}
         </div>
       </main>
@@ -269,6 +339,12 @@ export default function App() {
         <span>ADV103 · Educational Tour Portfolio</span>
         <a href="#top">Back to top ↑</a>
       </footer>
+
+      <ImageLightbox
+        image={lightboxImage}
+        onClose={() => setLightboxImage(null)}
+        closeButtonRef={closeButtonRef}
+      />
     </div>
   );
 }
