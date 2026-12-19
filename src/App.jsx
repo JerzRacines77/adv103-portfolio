@@ -14,10 +14,10 @@ const companies = [
     additionalImage:
       "/images/1.1matainc/928785899_1461345786185110_1474909882397505006_n.jpg",
     learnings: [
-      "Observed how a professional workplace organizes its teams and daily responsibilities.",
-      "Connected classroom concepts with the tools and processes used in the field.",
-      "Noted the importance of communication, collaboration, and attention to detail.",
-      "Reflected on skills to continue developing for a future career.",
+      "Learned how virtual tours and interactive indoor mapping go beyond traditional street-level views by capturing building interiors and real-world facilities.",
+      "Appreciated the importance of field capture work, where employees physically visit locations to scan and document spaces accurately.",
+      "Realized how virtual walkthroughs help businesses and clients preview interiors remotely before making decisions.",
+      "Connected classroom multimedia concepts to real industry workflows in digital mapping and virtual tourism.",
     ],
   },
   {
@@ -32,10 +32,10 @@ const companies = [
     additionalImage:
       "/images/1.2mariosoft/928731017_1501626321810904_356642653419971966_n.jpg",
     learnings: [
-      "Saw how technology work can turn ideas and user needs into practical solutions.",
-      "Learned why testing and careful problem-solving matter throughout a project.",
-      "Recognized the value of clear communication between technical teams and clients.",
-      "Identified new areas of software and IT work to explore further.",
+      "Learned how software companies develop modular business systems for retail, finance, hospitality, and healthcare.",
+      "Saw the importance of understanding client workflows such as POS, payroll, accounting, and booking before building software.",
+      "Appreciated how software licensing and maintainable systems allow companies to deploy and support multiple clients.",
+      "Realized that business software requires reliability, data accuracy, security, and long-term support.",
     ],
   },
   {
@@ -50,10 +50,10 @@ const companies = [
     additionalImage:
       "/images/3.1rivenit/931063021_1138001245541203_6929904006605012155_n.jpg",
     learnings: [
-      "Gained a closer look at how IT services support an organization's needs.",
-      "Noticed how reliable systems depend on planning, maintenance, and teamwork.",
-      "Connected technical knowledge with the importance of security and responsible practice.",
-      "Reflected on how adaptability helps professionals keep pace with changing technology.",
+      "Learned how enterprise telephone systems route internal extensions, such as hotel rooms 8001 calling 8002.",
+      "Observed how fiber optic lines are physically connected, spliced, and maintained for high-speed network communication.",
+      "Connected classroom networking concepts to real-world telecommunications and structured cabling infrastructure.",
+      "Understood why physical hardware reliability and troubleshooting are essential for business communications.",
     ],
   },
   {
@@ -68,10 +68,10 @@ const companies = [
     additionalImage:
       "/images/3.2pagasa/932391739_2247780622433883_5472366235006791484_n.jpg",
     learnings: [
-      "Learned how weather information can help communities prepare and make decisions.",
-      "Appreciated the role of observation, data, and forecasting in public service.",
-      "Saw why accurate, timely communication is essential when sharing important updates.",
-      "Reflected on the impact of science and technology on everyday life and safety.",
+      "Learned how weather monitoring instruments collect atmospheric data to help forecasters predict weather and issue warnings.",
+      "Appreciated the role of observation, data processing, and forecasting in protecting communities and public safety.",
+      "Saw why accurate, timely communication of weather updates is essential during storms and daily planning.",
+      "Reflected on how science, hardware instruments, and information technology work together for disaster preparedness.",
     ],
   },
 ];
@@ -206,6 +206,40 @@ function ImageLightbox({ image, onClose, closeButtonRef }) {
   );
 }
 
+function TourCertificate({ onOpenImage }) {
+  const [unavailable, setUnavailable] = useState(false);
+  const certificate = {
+    src: "/images/Tour%20Certificate/tourcert.jpg",
+    alt: "ADV103 educational tour certificate",
+    caption: "Tour Certificate",
+  };
+
+  if (unavailable) return null;
+
+  return (
+    <div className="company-section-observer tour-certificate-observer">
+      <section
+        className="company-section tour-certificate-section"
+        aria-labelledby="tour-certificate-heading"
+      >
+        <h2 id="tour-certificate-heading">Tour Certificate</h2>
+        <button
+          className="certificate-image-button"
+          type="button"
+          aria-label="Open Tour Certificate full image"
+          onClick={() => onOpenImage(certificate)}
+        >
+          <img
+            src={certificate.src}
+            alt={certificate.alt}
+            onError={() => setUnavailable(true)}
+          />
+        </button>
+      </section>
+    </div>
+  );
+}
+
 function getInitialTheme() {
   const savedTheme = window.localStorage.getItem("adv103-theme");
   if (savedTheme === "light" || savedTheme === "dark") return savedTheme;
@@ -327,6 +361,7 @@ export default function App() {
               onOpenImage={openImage}
             />
           ))}
+          <TourCertificate onOpenImage={openImage} />
         </div>
       </main>
 
